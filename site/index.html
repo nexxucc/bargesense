@@ -50,7 +50,7 @@ detector only knows that someone made a sound, not which of the two it was.</p>
 timestamps from WhisperX, with telephone conditions simulated by 8 kHz resampling and added noise.</p>
 
 <h2>Try it</h2>
-<p><a href="RENDER_URL">Live Gradio demo</a> (hosted; the first request after idle can take about a minute).</p>
+<p><a href="https://bargesense.onrender.com">Live Gradio demo</a> (hosted; the first request after idle can take about a minute).</p>
 <p>Runs entirely in your browser; no audio is uploaded. Pick a test-set sample, record from the
 microphone, or upload a file (up to 30 seconds).</p>
 <div id="controls">
@@ -91,9 +91,9 @@ agent stop; <em>missed-interruption rate</em> is the share of interruptions it w
     <tr><td>Silero VAD + min speech 700 ms (tuned on val)</td><td>700</td><td>0.162</td><td>0.101</td><td>0.887</td></tr>
     <tr><td>Energy rule</td><td>352</td><td>0.128</td><td>0.527</td><td>0.600</td></tr>
     <tr><td>Duration only (speech still going after N ms)</td><td>600</td><td>0.309</td><td>0.096</td><td>0.841</td></tr>
-    <tr class="us"><td>BargeSense CNN</td><td>400</td><td>0.151</td><td>0.087</td><td>0.898</td></tr>
-    <tr class="us"><td>BargeSense CNN</td><td>500</td><td>0.173</td><td>0.067</td><td>0.901</td></tr>
-    <tr class="us"><td>BargeSense CNN (shipped, 600 ms)</td><td>600</td><td>0.200</td><td>0.046</td><td>0.903</td></tr>
+    <tr class="us"><td>BargeSense CNN</td><td>400</td><td>0.156</td><td>0.078</td><td>0.901</td></tr>
+    <tr class="us"><td>BargeSense CNN</td><td>500</td><td>0.170</td><td>0.070</td><td>0.900</td></tr>
+    <tr class="us"><td>BargeSense CNN (shipped, 600 ms)</td><td>600</td><td>0.193</td><td>0.044</td><td>0.906</td></tr>
   </tbody>
 </table>
 </div>

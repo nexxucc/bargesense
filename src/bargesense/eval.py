@@ -113,6 +113,9 @@ def subsets(table: pd.DataFrame) -> dict:
     out = {"sim_test": np.ones(len(table), dtype=bool)}
     for src in sorted(table.src.unique()):
         out[f"sim_test:{src}"] = (table.src == src).to_numpy()
+    if "lang" in table:
+        for lang in ("hindi", "hinglish"):
+            out[f"sim_test_{lang}"] = (table.lang == lang).to_numpy()
     out["sim_test:no_proxy"] = (table.source_rule != "proxy_onset").to_numpy()
     return out
 

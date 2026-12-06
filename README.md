@@ -25,20 +25,35 @@ threshold were chosen on the validation split only. Full tables, intervals and e
 | Silero VAD + min speech 700 ms (tuned on val) | 700 | 0.162 | 0.101 | 0.887 |
 | Energy rule | 352 | 0.128 | 0.527 | 0.600 |
 | Duration only (speech still going after N ms) | 600 | 0.309 | 0.096 | 0.841 |
-| **BargeSense CNN** | 400 | 0.151 | 0.087 | 0.898 |
-| **BargeSense CNN** | 500 | 0.173 | 0.067 | 0.901 |
-| **BargeSense CNN (shipped, 600 ms)** | 600 | 0.200 | 0.046 | 0.903 |
+| **BargeSense CNN** | 400 | 0.156 | 0.078 | 0.901 |
+| **BargeSense CNN** | 500 | 0.170 | 0.070 | 0.900 |
+| **BargeSense CNN (shipped, 600 ms)** | 600 | 0.193 | 0.044 | 0.906 |
 
 - **False-stop rate**: share of backchannels that would make the agent stop. **Missed-interruption
   rate**: share of interruptions it would talk over. Definitions: [`docs/METRICS.md`](docs/METRICS.md).
 - At 500 ms the CNN stops on 17% of backchannels where the same-latency Silero rule stops on 38%, while
-  missing a similar share of interruptions (6.7% vs 3.4%).
+  missing a similar share of interruptions (7.0% vs 3.4%).
 - The **duration-only baseline** checks that the model is not just measuring how long the caller
   speaks: at 600 ms the CNN is better on both error rates (paired speaker bootstrap in RESULTS.md).
-  At 800 ms and longer, duration alone has fewer false stops than the CNN (0.154 vs 0.205), while the
-  CNN still misses far fewer interruptions (0.036 vs 0.140).
+  At 800 ms and longer, duration alone has fewer false stops than the CNN (0.153 vs 0.200), while the
+  CNN still misses far fewer interruptions (0.040 vs 0.140).
 - Decision latency = audio window + compute; compute is about 40 ms (p95) on one CPU thread. The VAD's
   own onset delay is the same for every system and is not included.
+
+### Hindi vs Hinglish
+
+Every clip is tagged *hinglish* if its transcript contains English words (Latin script or a listed
+Devanagari loanword such as ओके, वेट, टाइम; 340 words, [`research/RESULTS.md`](research/RESULTS.md)) or it
+comes from the Hinglish dataset, and *hindi* otherwise. Same models and thresholds, 600 ms window:
+
+| Test subset | Backchannel / interruption clips | BargeSense false-stop | BargeSense missed-interruption | Silero + 700 ms missed | Duration-only missed |
+|---|---|---|---|---|---|
+| Hindi | 461 / 356 | 0.185 | 0.051 | 0.126 | 0.089 |
+| Hinglish | 8 / 230 | not measurable (n = 8) | **0.033** | 0.060 | 0.104 |
+
+Code-mixed interruptions ("wait", "actually", "one minute" inside Hindi speech) are caught at least as
+well as Hindi ones. Hinglish backchannels are rare in the source data, so the Hinglish false-stop rate
+cannot be estimated from this test set.
 
 ## How it works
 
@@ -73,8 +88,8 @@ CPU with SpecAugment-style masking; one model per decision window N ∈ {200, 30
 - **Automatic labels.** Labels come from transcripts and keyword rules, not from listening. About 80%
   of the interruption clips are onsets of ordinary speech rather than explicit stop phrases, so the
   model mostly learns *backchannel vs any other speech*.
-- **Mostly Hindi.** The test set is almost entirely IndicVoices Hindi; Hinglish contributes only a few
-  clips, so no per-language claim is made.
+- **Few Hinglish backchannels.** 230 of the 586 test interruptions are Hinglish, but only 8 of the 469
+  backchannels are, so the Hinglish false-stop rate is not reported.
 - **No dialogue context.** A "haan" that answers a question and a "haan" that only acknowledges sound
   alike; telling them apart needs the conversation, not just the audio.
 

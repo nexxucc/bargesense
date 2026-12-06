@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 import soundfile as sf
 
-from bargesense.data.label import BACKCHANNEL, Lexicon, label_utterance
+from bargesense.data.label import BACKCHANNEL, Lexicon, label_utterance, utterance_lang
 
 WORDS_DIR = Path("data/interim/words")
 ACC_RAW = Path("data/raw/acc-hinglish")
@@ -27,7 +27,7 @@ SPLIT_SHARES = {"train": 0.70, "val": 0.15, "test": 0.15}
 SPEAKER_CAP = 0.05
 COLUMNS = [
     "clip_id", "src", "speaker", "audio", "start", "end", "word", "label", "source_rule",
-    "score", "transcript", "split",
+    "score", "transcript", "lang", "split",
 ]  # fmt: skip
 
 
@@ -107,6 +107,7 @@ def candidates(words_file: Path, lexicon: Lexicon) -> pd.DataFrame:
                         "speaker": f"{record['set']}:{speaker}",
                         "audio": path.as_posix(),
                         "transcript": text,
+                        "lang": utterance_lang(record["set"], text, lexicon.loanwords),
                         **vars(clip),
                     }
                 )
@@ -117,9 +118,10 @@ def _stable_order(values: pd.Series) -> pd.Series:
     return values.map(lambda v: hashlib.sha1(str(v).encode()).hexdigest())
 
 
-def assign_split(table: pd.DataFrame) -> pd.Series:
+def assign_split(table: pd.DataFrame, fixed: dict | None = None) -> pd.Series:
     """Split whole speakers, per source, into roughly 70/15/15 of each source's clips."""
     split = pd.Series(index=table.index, dtype=object)
+    fixed = fixed or {}
     for _, part in table.groupby("src"):
         sizes = part.groupby("speaker").size()
         speakers = _stable_order(sizes.index.to_series()).sort_values().index
@@ -132,6 +134,7 @@ def assign_split(table: pd.DataFrame) -> pd.Series:
                 name = "val"
             else:
                 name = "test"
+            name = fixed.get(speaker, name)
             split[part.index[part.speaker == speaker]] = name
             done += sizes[speaker]
     return split
@@ -157,9 +160,10 @@ def cap_proxy(table: pd.DataFrame) -> pd.DataFrame:
     return table[keep]
 
 
-def build(table: pd.DataFrame) -> pd.DataFrame:
+def build(table: pd.DataFrame, fixed: dict | None = None) -> pd.DataFrame:
+    """``fixed`` maps speakers to the split they already had, so a rebuild keeps them there."""
     table = cap_speakers(table)
-    table = table.assign(split=assign_split(table))
+    table = table.assign(split=assign_split(table, fixed))
     table = cap_proxy(table)
     return table.sort_values("clip_id")[COLUMNS].reset_index(drop=True)
 
@@ -178,7 +182,11 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--out", type=Path, default=MANIFEST)
     args = parser.parse_args(argv)
     unpack()
-    table = build(candidates(args.words, Lexicon.load()))
+    fixed = None
+    if args.out.exists():
+        old = pd.read_csv(args.out, usecols=["speaker", "split"])
+        fixed = dict(zip(old.speaker, old.split, strict=True))
+    table = build(candidates(args.words, Lexicon.load()), fixed)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     table.to_csv(args.out, index=False)
     print(report(table))

@@ -56,3 +56,25 @@ Estimated precision against the transcript: bc_utt about 100%, bc_cut about 70%,
 2. **Source confound.** HiACC supplies only 62 clips (53 interruption, 9 backchannel). Report IndicVoices-only numbers as the headline; HiACC is not a usable Hinglish test of backchannels.
 3. **Mostly proxy positives.** 3,869 of 4,712 interruption clips are proxy_onset; only 843 are keyword-based. Report with and without proxies, as labels.md requires.
 4. Suggested fix: drop `नई` and utterance-internal `ना` as interrupt starters (about 100 clips), and drop int_phrase clips shorter than 0.3 s with alignment score below 0.5.
+
+## Hindi vs Hinglish
+
+**Rule.** A clip is `hinglish` if its source utterance has a Latin-script word (2+ letters), a token from the curated Devanagari loanword list (`configs/hinglish_loanwords.txt`, about 340 English-origin tokens such as ओके, रेट, टाइम, डिस्काउंट), or the clip comes from acc-hinglish. Otherwise it is `hindi`. Names and `<unintelligible>` do not count. Address terms (सर, मैम, मैडम) are on the list; a stricter variant without them is shown in the last column.
+
+**Estimated counts on the current manifest (6,973 clips; estimated before the `lang` column was added).**
+
+| class | split | clips | hinglish | share | without address terms |
+|---|---|---|---|---|---|
+| backchannel | train | 2097 | 77 | 4% | 77 |
+| backchannel | val | 542 | 22 | 4% | 22 |
+| backchannel | test | 469 | 8 | 2% | 8 |
+| interruption | train | 2629 | 992 | 38% | 819 |
+| interruption | val | 650 | 256 | 39% | 219 |
+| interruption | test | 586 | 226 | 39% | 205 |
+
+**Consequences.**
+- Language is confounded with class: 97% of hinglish test clips are interruptions. With only 8 hinglish backchannels in test, a per-language false-stop rate is not measurable. Per-language missed-interrupt (n=226) is.
+- Hinglish backchannels are almost only ओके (250 utterance-initial, 77 as the whole utterance), plus यस (11) and येस (2). Utterance-initial वेट, स्टॉप, होल्ड, एक्सक्यूज़, राइट and श्योर occur 0 times in 22.8k IndicVoices utterances; नो 4, बट 2, वन 3, एक्चुअली/एक्चुली 2, सॉरी 1. The new interrupt phrases are added for completeness and will not move the numbers.
+- The label is set at utterance level, but a clip covers only the onset, so some hinglish clips may not contain the English word in their audio. Word timings in `words.jsonl` can check this.
+
+**Transcript audit (50 random hinglish IndicVoices clips, seed 1).** All 50 contain an English-origin token (rate, time, discount, charge, teacher, order forms). In at least 4 the only trigger is सर or मैडम as an address term, and one use of सर ("ये आप का सर दुकान") is ambiguous. Mix: 37 proxy_onset, 7 int_phrase, 6 backchannel (ओके forms). The rule mostly catches commerce and service vocabulary, so "Hinglish" here means code-mixed shop and service calls, not conversational English. Audio was not listened to; this is a transcript-level check.

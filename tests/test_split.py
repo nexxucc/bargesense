@@ -21,6 +21,7 @@ def table(n_speakers=40, per_speaker=6):
                     "source_rule": "proxy_onset" if positive else "bc_utt",
                     "score": 1.0,
                     "transcript": "w",
+                    "lang": "hindi",
                 }
             )
     return pd.DataFrame(rows)

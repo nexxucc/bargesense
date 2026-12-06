@@ -69,3 +69,20 @@ def test_tag_question_and_new_are_not_interruptions():
 def test_backchannel_runs_are_off_by_default():
     text = "हाँ मेरा नाम"
     assert label_utterance(text, words(text, gap=0.4), LEXICON) == []
+
+
+def test_language_tag():
+    from bargesense.data.label import utterance_lang
+
+    loan = LEXICON.loanwords
+    assert loan
+    assert utterance_lang("acc-hinglish", "हाँ", loan) == "hinglish"
+    assert utterance_lang("indicvoices", "नहीं मैं जा रहा हूँ", loan) == "hindi"
+    assert utterance_lang("indicvoices", "ठीक है okay", loan) == "hinglish"
+    assert utterance_lang("indicvoices", "मेरा टाइम खराब", loan) == "hinglish"
+    assert utterance_lang("indicvoices", "हाँ <unintelligible> A", loan) == "hindi"
+
+
+def test_new_loanword_phrases():
+    assert labelled("वेट एक मिनट")[0][0] == "interruption"
+    assert labelled("येस") == [("backchannel", "bc_utt")]

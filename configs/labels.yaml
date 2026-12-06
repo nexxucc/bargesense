@@ -2,7 +2,7 @@
 backchannel: >-
   हां हा हँ हम हम्म हम्म् हूं हुं हू उम्म ऊं आं अच्छा अछा जी हांजी ठीक है हे ओके ओक्के सही बिल्कुल ओहो
   haan han haa ha hmm hm mm mhm hmmm uhhuh uh-huh accha acha achha ji jee haanji theek thik hai ok
-  okay okk yes yeah yep yup right sure
+  okay okk yes yeah yep yup right sure यस येस
 # counted as backchannel only directly after one of `particle_after`
 particles: है hai हे
 particle_after: ठीक theek thik सही
@@ -53,9 +53,23 @@ interrupt:
   - but
   - excuse me
   - actually
+  - वेट
+  - स्टॉप
+  - होल्ड ऑन
+  - नो
+  - एक्चुअली
+  - एक्चुली
+  - एक्सक्यूज़ मी
+  - वन मिनट
+  - बट
+  - सॉरी
 # greetings, invitations to speak and lone fillers
 excluded: >-
   हलो हेलो हैलो नमस्ते नमस्कार hello hi namaste बोलिए बोलें बताइए बताओ boliye bataiye
   तो और अ आ ऊ ओ to aur uh um
 # refusal words that, after a backchannel, are tag questions instead
 tag_particles: ना
+
+# language tag: hinglish if the source is acc-hinglish, or the source utterance has a Latin token
+# (2+ letters) or a token from this list; otherwise hindi. Tags in <...> never count.
+hinglish_loanwords_file: configs/hinglish_loanwords.txt

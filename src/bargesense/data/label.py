@@ -7,6 +7,7 @@ utterances. Lists live in ``configs/labels.yaml``.
 
 from __future__ import annotations
 
+import re
 import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
@@ -34,6 +35,28 @@ def tokenise(text: str) -> list[str]:
     return [t for t in tokens if t]
 
 
+def load_loanwords(path: str | None) -> frozenset:
+    if not path or not Path(path).exists():
+        return frozenset()
+    lines = Path(path).read_text(encoding="utf-8").splitlines()
+    return frozenset(t for t in (normalise_token(line.strip()) for line in lines) if t)
+
+
+_LATIN_TOKEN = re.compile(r"[A-Za-z]{2,}")
+
+
+def utterance_lang(src: str, text: str, loanwords: frozenset) -> str:
+    """``hinglish`` for the Hinglish corpus or an utterance with a Latin token or loanword."""
+    if src == "acc-hinglish":
+        return "hinglish"
+    for raw in text.split():
+        if raw.startswith("<"):
+            continue
+        if _LATIN_TOKEN.search(raw) or normalise_token(raw) in loanwords:
+            return "hinglish"
+    return "hindi"
+
+
 @dataclass(frozen=True)
 class Lexicon:
     backchannel: frozenset
@@ -42,6 +65,7 @@ class Lexicon:
     interrupt: tuple  # tuple of token tuples, longest first
     excluded: frozenset
     tag_particles: frozenset
+    loanwords: frozenset = frozenset()
 
     @classmethod
     def load(cls, path: Path = LABEL_CONFIG) -> Lexicon:
@@ -58,6 +82,7 @@ class Lexicon:
             tuple(sorted(phrases, key=len, reverse=True)),
             words("excluded"),
             words("tag_particles"),
+            load_loanwords(raw.get("hinglish_loanwords_file")),
         )
 
     def backchannel_flags(self, tokens: list[str]) -> list[bool]:
