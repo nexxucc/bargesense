@@ -1,0 +1,19 @@
+manifest: data/clips/manifest.csv
+noise_dir: data/noise
+runs_dir: artifacts/runs
+results_dir: artifacts/results
+artifact: artifacts/bargesense.pt
+windows_ms: [200, 300, 400, 500, 600, 800, 1000]
+seeds: [13, 17, 23]
+batch_size: 64
+lr: 0.001
+weight_decay: 0.01
+max_epochs: 30
+patience: 6
+jitter_ms: [-50, 100]
+snr_db: [0, 20]
+gain_db: 10
+freq_masks: [2, 6]  # count, maximum width in mel bands
+time_masks: [2, 8]  # count, maximum width in frames
+channels: [16, 32, 64, 96]
+dropout: 0.2

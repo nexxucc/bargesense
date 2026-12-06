@@ -39,6 +39,7 @@ build-backend = "hatchling.build"
 packages = ["src/bargesense"]
 
 [tool.ruff]
+respect-gitignore = false
 line-length = 100
 target-version = "py311"
 

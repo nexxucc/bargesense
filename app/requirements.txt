@@ -1,0 +1,4 @@
+gradio>=4.44,<6
+onnxruntime>=1.18
+numpy>=1.26
+soundfile>=0.12

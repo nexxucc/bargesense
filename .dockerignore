@@ -1,0 +1,6 @@
+*
+!app/app.py
+!app/onnx_core.py
+!app/requirements.txt
+!app/samples
+!site/model

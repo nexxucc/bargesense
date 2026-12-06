@@ -1,0 +1,101 @@
+experiment,system,window_ms,false_stop,missed_interrupt,f1,latency_ms,test_set,notes
+main,bargesense,200,0.1144,0.223,0.8317,235.7,sim_test,n_bc=469; n_int=586; theta=0.663|0.583|0.584; p95_ms=40.5; noise_fsr=0.0333; ci_fsr=0.086-0.144; ci_mir=0.188-0.257; ci_f1=0.803-0.859; std_fsr=0.0044; std_mir=0.0016
+main,bargesense,200,NA,0.2778,0.8364,235.7,sim_test:acc-hinglish,n_bc=0; n_int=6; theta=0.663|0.583|0.584; p95_ms=40.5; noise_fsr=0.0333; std_fsr=nan; std_mir=0.0786
+main,bargesense,200,0.1144,0.2224,0.8316,235.7,sim_test:indicvoices,n_bc=469; n_int=580; theta=0.663|0.583|0.584; p95_ms=40.5; noise_fsr=0.0333; std_fsr=0.0044; std_mir=0.0014
+main,bargesense,200,0.1144,0.1282,0.7482,235.7,sim_test:no_proxy,n_bc=469; n_int=117; theta=0.663|0.583|0.584; p95_ms=40.5; noise_fsr=0.0333; std_fsr=0.0044; std_mir=0.0140
+main,bargesense,200,0.0333,NA,NA,235.7,noise_only,n=500; theta=0.663|0.583|0.584
+main,duration_only,200,0.9744,0.0085,0.7155,231.8,sim_test,n_bc=469; n_int=586; D=192; p95_ms=37.0; noise_fsr=0.1080; ci_fsr=0.957-0.988; ci_mir=0.002-0.017; ci_f1=0.659-0.772
+main,duration_only,200,NA,0.0,1.0,231.8,sim_test:acc-hinglish,n_bc=0; n_int=6; D=192; p95_ms=37.0; noise_fsr=0.1080
+main,duration_only,200,0.9744,0.0086,0.7134,231.8,sim_test:indicvoices,n_bc=469; n_int=580; D=192; p95_ms=37.0; noise_fsr=0.1080
+main,duration_only,200,0.9744,0.0085,0.3362,231.8,sim_test:no_proxy,n_bc=469; n_int=117; D=192; p95_ms=37.0; noise_fsr=0.1080
+main,duration_only,200,0.108,NA,NA,231.8,noise_only,n=500; D=192
+main,bargesense,300,0.1038,0.161,0.873,335.0,sim_test,n_bc=469; n_int=586; theta=0.610|0.443|0.516; p95_ms=39.6; noise_fsr=0.0347; ci_fsr=0.078-0.132; ci_mir=0.131-0.192; ci_f1=0.850-0.894; std_fsr=0.0116; std_mir=0.0117
+main,bargesense,300,NA,0.2222,0.8727,335.0,sim_test:acc-hinglish,n_bc=0; n_int=6; theta=0.610|0.443|0.516; p95_ms=39.6; noise_fsr=0.0347; std_fsr=nan; std_mir=0.0786
+main,bargesense,300,0.1038,0.1603,0.873,335.0,sim_test:indicvoices,n_bc=469; n_int=580; theta=0.610|0.443|0.516; p95_ms=39.6; noise_fsr=0.0347; std_fsr=0.0116; std_mir=0.0122
+main,bargesense,300,0.1038,0.0912,0.7821,335.0,sim_test:no_proxy,n_bc=469; n_int=117; theta=0.610|0.443|0.516; p95_ms=39.6; noise_fsr=0.0347; std_fsr=0.0116; std_mir=0.0107
+main,bargesense,300,0.0347,NA,NA,335.0,noise_only,n=500; theta=0.610|0.443|0.516
+main,duration_only,300,0.9403,0.0119,0.721,331.8,sim_test,n_bc=469; n_int=586; D=288; p95_ms=37.0; noise_fsr=0.0980; ci_fsr=0.909-0.962; ci_mir=0.004-0.021; ci_f1=0.662-0.777
+main,duration_only,300,NA,0.0,1.0,331.8,sim_test:acc-hinglish,n_bc=0; n_int=6; D=288; p95_ms=37.0; noise_fsr=0.0980
+main,duration_only,300,0.9403,0.0121,0.7189,331.8,sim_test:indicvoices,n_bc=469; n_int=580; D=288; p95_ms=37.0; noise_fsr=0.0980
+main,duration_only,300,0.9403,0.0085,0.3442,331.8,sim_test:no_proxy,n_bc=469; n_int=117; D=288; p95_ms=37.0; noise_fsr=0.0980
+main,duration_only,300,0.098,NA,NA,331.8,noise_only,n=500; D=288
+main,bargesense,400,0.1514,0.087,0.8976,435.1,sim_test,n_bc=469; n_int=586; theta=0.346|0.375|0.414; p95_ms=40.0; noise_fsr=0.0473; ci_fsr=0.112-0.189; ci_mir=0.064-0.113; ci_f1=0.873-0.921; std_fsr=0.0052; std_mir=0.0074
+main,bargesense,400,NA,0.0556,0.9697,435.1,sim_test:acc-hinglish,n_bc=0; n_int=6; theta=0.346|0.375|0.414; p95_ms=40.0; noise_fsr=0.0473; std_fsr=nan; std_mir=0.0786
+main,bargesense,400,0.1514,0.0874,0.8969,435.1,sim_test:indicvoices,n_bc=469; n_int=580; theta=0.346|0.375|0.414; p95_ms=40.0; noise_fsr=0.0473; std_fsr=0.0052; std_mir=0.0078
+main,bargesense,400,0.1514,0.0427,0.7467,435.1,sim_test:no_proxy,n_bc=469; n_int=117; theta=0.346|0.375|0.414; p95_ms=40.0; noise_fsr=0.0473; std_fsr=0.0052; std_mir=0.0140
+main,bargesense,400,0.0473,NA,NA,435.1,noise_only,n=500; theta=0.346|0.375|0.414
+main,duration_only,400,0.8124,0.0324,0.7392,431.8,sim_test,n_bc=469; n_int=586; D=384; p95_ms=37.0; noise_fsr=0.0820; ci_fsr=0.755-0.860; ci_mir=0.018-0.049; ci_f1=0.681-0.795
+main,duration_only,400,NA,0.0,1.0,431.8,sim_test:acc-hinglish,n_bc=0; n_int=6; D=384; p95_ms=37.0; noise_fsr=0.0820
+main,duration_only,400,0.8124,0.0328,0.7372,431.8,sim_test:indicvoices,n_bc=469; n_int=580; D=384; p95_ms=37.0; noise_fsr=0.0820
+main,duration_only,400,0.8124,0.0085,0.3779,431.8,sim_test:no_proxy,n_bc=469; n_int=117; D=384; p95_ms=37.0; noise_fsr=0.0820
+main,duration_only,400,0.082,NA,NA,431.8,noise_only,n=500; D=384
+main,bargesense,500,0.1727,0.0671,0.9008,534.9,sim_test,n_bc=469; n_int=586; theta=0.333|0.483|0.403; p95_ms=39.9; noise_fsr=0.0453; ci_fsr=0.134-0.213; ci_mir=0.048-0.088; ci_f1=0.875-0.923; std_fsr=0.0046; std_mir=0.0120
+main,bargesense,500,NA,0.0,1.0,534.9,sim_test:acc-hinglish,n_bc=0; n_int=6; theta=0.333|0.483|0.403; p95_ms=39.9; noise_fsr=0.0453; std_fsr=nan; std_mir=0.0000
+main,bargesense,500,0.1727,0.0678,0.8998,534.9,sim_test:indicvoices,n_bc=469; n_int=580; theta=0.333|0.483|0.403; p95_ms=39.9; noise_fsr=0.0453; std_fsr=0.0046; std_mir=0.0121
+main,bargesense,500,0.1727,0.0399,0.724,534.9,sim_test:no_proxy,n_bc=469; n_int=117; theta=0.333|0.483|0.403; p95_ms=39.9; noise_fsr=0.0453; std_fsr=0.0046; std_mir=0.0107
+main,bargesense,500,0.0453,NA,NA,534.9,noise_only,n=500; theta=0.333|0.483|0.403
+main,duration_only,500,0.5139,0.0597,0.7997,531.8,sim_test,n_bc=469; n_int=586; D=480; p95_ms=37.0; noise_fsr=0.0640; ci_fsr=0.449-0.573; ci_mir=0.040-0.080; ci_f1=0.750-0.843
+main,duration_only,500,NA,0.0,1.0,531.8,sim_test:acc-hinglish,n_bc=0; n_int=6; D=480; p95_ms=37.0; noise_fsr=0.0640
+main,duration_only,500,0.5139,0.0603,0.798,531.8,sim_test:indicvoices,n_bc=469; n_int=580; D=480; p95_ms=37.0; noise_fsr=0.0640
+main,duration_only,500,0.5139,0.0684,0.4668,531.8,sim_test:no_proxy,n_bc=469; n_int=117; D=480; p95_ms=37.0; noise_fsr=0.0640
+main,duration_only,500,0.064,NA,NA,531.8,noise_only,n=500; D=480
+main,bargesense,600,0.1997,0.0461,0.9026,635.8,sim_test,n_bc=469; n_int=586; theta=0.251|0.232|0.268; p95_ms=41.0; noise_fsr=0.0607; ci_fsr=0.159-0.244; ci_mir=0.030-0.063; ci_f1=0.876-0.925; std_fsr=0.0061; std_mir=0.0042
+main,bargesense,600,NA,0.0,1.0,635.8,sim_test:acc-hinglish,n_bc=0; n_int=6; theta=0.251|0.232|0.268; p95_ms=41.0; noise_fsr=0.0607; std_fsr=nan; std_mir=0.0000
+main,bargesense,600,0.1997,0.0466,0.9016,635.8,sim_test:indicvoices,n_bc=469; n_int=580; theta=0.251|0.232|0.268; p95_ms=41.0; noise_fsr=0.0607; std_fsr=0.0061; std_mir=0.0042
+main,bargesense,600,0.1997,0.0285,0.701,635.8,sim_test:no_proxy,n_bc=469; n_int=117; theta=0.251|0.232|0.268; p95_ms=41.0; noise_fsr=0.0607; std_fsr=0.0061; std_mir=0.0040
+main,bargesense,600,0.0607,NA,NA,635.8,noise_only,n=500; theta=0.251|0.232|0.268
+main,duration_only,600,0.3092,0.0956,0.8406,631.8,sim_test,n_bc=469; n_int=586; D=576; p95_ms=37.0; noise_fsr=0.0520; ci_fsr=0.257-0.365; ci_mir=0.073-0.118; ci_f1=0.805-0.873
+main,duration_only,600,NA,0.0,1.0,631.8,sim_test:acc-hinglish,n_bc=0; n_int=6; D=576; p95_ms=37.0; noise_fsr=0.0520
+main,duration_only,600,0.3092,0.0966,0.8391,631.8,sim_test:indicvoices,n_bc=469; n_int=580; D=576; p95_ms=37.0; noise_fsr=0.0520
+main,duration_only,600,0.3092,0.0855,0.5799,631.8,sim_test:no_proxy,n_bc=469; n_int=117; D=576; p95_ms=37.0; noise_fsr=0.0520
+main,duration_only,600,0.052,NA,NA,631.8,noise_only,n=500; D=576
+main,bargesense,800,0.2047,0.0358,0.9062,836.7,sim_test,n_bc=469; n_int=586; theta=0.285|0.268|0.167; p95_ms=41.7; noise_fsr=0.0620; ci_fsr=0.172-0.247; ci_mir=0.020-0.054; ci_f1=0.883-0.927; std_fsr=0.0046; std_mir=0.0024
+main,bargesense,800,NA,0.0,1.0,836.7,sim_test:acc-hinglish,n_bc=0; n_int=6; theta=0.285|0.268|0.167; p95_ms=41.7; noise_fsr=0.0620; std_fsr=nan; std_mir=0.0000
+main,bargesense,800,0.2047,0.0362,0.9053,836.7,sim_test:indicvoices,n_bc=469; n_int=580; theta=0.285|0.268|0.167; p95_ms=41.7; noise_fsr=0.0620; std_fsr=0.0046; std_mir=0.0024
+main,bargesense,800,0.2047,0.0085,0.7052,836.7,sim_test:no_proxy,n_bc=469; n_int=117; theta=0.285|0.268|0.167; p95_ms=41.7; noise_fsr=0.0620; std_fsr=0.0046; std_mir=0.0000
+main,bargesense,800,0.062,NA,NA,836.7,noise_only,n=500; theta=0.285|0.268|0.167
+main,duration_only,800,0.1535,0.1399,0.8675,831.8,sim_test,n_bc=469; n_int=586; D=736; p95_ms=37.0; noise_fsr=0.0420; ci_fsr=0.111-0.205; ci_mir=0.115-0.168; ci_f1=0.843-0.890
+main,duration_only,800,NA,0.0,1.0,831.8,sim_test:acc-hinglish,n_bc=0; n_int=6; D=736; p95_ms=37.0; noise_fsr=0.0420
+main,duration_only,800,0.1535,0.1414,0.8661,831.8,sim_test:indicvoices,n_bc=469; n_int=580; D=736; p95_ms=37.0; noise_fsr=0.0420
+main,duration_only,800,0.1535,0.0855,0.723,831.8,sim_test:no_proxy,n_bc=469; n_int=117; D=736; p95_ms=37.0; noise_fsr=0.0420
+main,duration_only,800,0.042,NA,NA,831.8,noise_only,n=500; D=736
+main,bargesense,1000,0.2232,0.0398,0.8979,1036.4,sim_test,n_bc=469; n_int=586; theta=0.181|0.252|0.249; p95_ms=40.9; noise_fsr=0.0527; ci_fsr=0.186-0.265; ci_mir=0.025-0.057; ci_f1=0.873-0.920; std_fsr=0.0234; std_mir=0.0056
+main,bargesense,1000,NA,0.0,1.0,1036.4,sim_test:acc-hinglish,n_bc=0; n_int=6; theta=0.181|0.252|0.249; p95_ms=40.9; noise_fsr=0.0527; std_fsr=nan; std_mir=0.0000
+main,bargesense,1000,0.2232,0.0402,0.8969,1036.4,sim_test:indicvoices,n_bc=469; n_int=580; theta=0.181|0.252|0.249; p95_ms=40.9; noise_fsr=0.0527; std_fsr=0.0234; std_mir=0.0057
+main,bargesense,1000,0.2232,0.0114,0.6865,1036.4,sim_test:no_proxy,n_bc=469; n_int=117; theta=0.181|0.252|0.249; p95_ms=40.9; noise_fsr=0.0527; std_fsr=0.0234; std_mir=0.0040
+main,bargesense,1000,0.0527,NA,NA,1036.4,noise_only,n=500; theta=0.181|0.252|0.249
+main,duration_only,1000,0.1663,0.1007,0.885,1031.8,sim_test,n_bc=469; n_int=586; D=736; p95_ms=37.0; noise_fsr=0.0560; ci_fsr=0.123-0.218; ci_mir=0.078-0.127; ci_f1=0.860-0.906
+main,duration_only,1000,NA,0.0,1.0,1031.8,sim_test:acc-hinglish,n_bc=0; n_int=6; D=736; p95_ms=37.0; noise_fsr=0.0560
+main,duration_only,1000,0.1663,0.1017,0.8838,1031.8,sim_test:indicvoices,n_bc=469; n_int=580; D=736; p95_ms=37.0; noise_fsr=0.0560
+main,duration_only,1000,0.1663,0.0513,0.7255,1031.8,sim_test:no_proxy,n_bc=469; n_int=117; D=736; p95_ms=37.0; noise_fsr=0.0560
+main,duration_only,1000,0.056,NA,NA,1031.8,noise_only,n=500; D=736
+main,silero,32,1.0,0.0,0.7142,65.4,sim_test,n_bc=469; n_int=586; min_speech=0; p95_ms=37.9; noise_fsr=0.1360; ci_fsr=1.000-1.000; ci_mir=0.000-0.000; ci_f1=0.658-0.768
+main,silero,32,NA,0.0,1.0,65.4,sim_test:acc-hinglish,n_bc=0; n_int=6; min_speech=0; p95_ms=37.9; noise_fsr=0.1360
+main,silero,32,1.0,0.0,0.7121,65.4,sim_test:indicvoices,n_bc=469; n_int=580; min_speech=0; p95_ms=37.9; noise_fsr=0.1360
+main,silero,32,1.0,0.0,0.3329,65.4,sim_test:no_proxy,n_bc=469; n_int=117; min_speech=0; p95_ms=37.9; noise_fsr=0.1360
+main,silero,32,0.136,NA,NA,65.4,noise_only,n=500; min_speech=0
+main,silero_mindur,200,0.9659,0.0,0.7212,233.4,sim_test,n_bc=469; n_int=586; T=200; p95_ms=37.9; noise_fsr=0.1040; ci_fsr=0.940-0.985; ci_mir=0.000-0.000; ci_f1=0.664-0.777
+main,silero_mindur,200,NA,0.0,1.0,233.4,sim_test:acc-hinglish,n_bc=0; n_int=6; T=200; p95_ms=37.9; noise_fsr=0.1040
+main,silero_mindur,200,0.9659,0.0,0.7192,233.4,sim_test:indicvoices,n_bc=469; n_int=580; T=200; p95_ms=37.9; noise_fsr=0.1040
+main,silero_mindur,200,0.9659,0.0,0.3406,233.4,sim_test:no_proxy,n_bc=469; n_int=117; T=200; p95_ms=37.9; noise_fsr=0.1040
+main,silero_mindur,200,0.104,NA,NA,233.4,noise_only,n=500; T=200
+main,silero_mindur,250,0.9552,0.0,0.7235,283.4,sim_test,n_bc=469; n_int=586; T=250; p95_ms=37.9; noise_fsr=0.1000; ci_fsr=0.929-0.974; ci_mir=0.000-0.000; ci_f1=0.665-0.778
+main,silero_mindur,250,NA,0.0,1.0,283.4,sim_test:acc-hinglish,n_bc=0; n_int=6; T=250; p95_ms=37.9; noise_fsr=0.1000
+main,silero_mindur,250,0.9552,0.0,0.7214,283.4,sim_test:indicvoices,n_bc=469; n_int=580; T=250; p95_ms=37.9; noise_fsr=0.1000
+main,silero_mindur,250,0.9552,0.0,0.3431,283.4,sim_test:no_proxy,n_bc=469; n_int=117; T=250; p95_ms=37.9; noise_fsr=0.1000
+main,silero_mindur,250,0.1,NA,NA,283.4,noise_only,n=500; T=250
+main,silero_mindur,500,0.3817,0.0341,0.8505,533.4,sim_test,n_bc=469; n_int=586; T=500; p95_ms=37.9; noise_fsr=0.0680; ci_fsr=0.324-0.441; ci_mir=0.021-0.049; ci_f1=0.814-0.884
+main,silero_mindur,500,NA,0.0,1.0,533.4,sim_test:acc-hinglish,n_bc=0; n_int=6; T=500; p95_ms=37.9; noise_fsr=0.0680
+main,silero_mindur,500,0.3817,0.0345,0.8491,533.4,sim_test:indicvoices,n_bc=469; n_int=580; T=500; p95_ms=37.9; noise_fsr=0.0680
+main,silero_mindur,500,0.3817,0.0256,0.5561,533.4,sim_test:no_proxy,n_bc=469; n_int=117; T=500; p95_ms=37.9; noise_fsr=0.0680
+main,silero_mindur,500,0.068,NA,NA,533.4,noise_only,n=500; T=500
+main,silero_mindur_tuned,700,0.162,0.1007,0.8865,733.4,sim_test,n_bc=469; n_int=586; T=700; p95_ms=37.9; noise_fsr=0.0600; ci_fsr=0.120-0.212; ci_mir=0.077-0.126; ci_f1=0.862-0.908
+main,silero_mindur_tuned,700,NA,0.0,1.0,733.4,sim_test:acc-hinglish,n_bc=0; n_int=6; T=700; p95_ms=37.9; noise_fsr=0.0600
+main,silero_mindur_tuned,700,0.162,0.1017,0.8853,733.4,sim_test:indicvoices,n_bc=469; n_int=580; T=700; p95_ms=37.9; noise_fsr=0.0600
+main,silero_mindur_tuned,700,0.162,0.0427,0.7344,733.4,sim_test:no_proxy,n_bc=469; n_int=117; T=700; p95_ms=37.9; noise_fsr=0.0600
+main,silero_mindur_tuned,700,0.06,NA,NA,733.4,noise_only,n=500; T=700
+main,energy,352,0.1279,0.5273,0.6002,352.1,sim_test,n_bc=469; n_int=586; L=-24dB D=352; p95_ms=0.1; noise_fsr=0.0520; ci_fsr=0.073-0.182; ci_mir=0.471-0.578; ci_f1=0.555-0.648
+main,energy,352,NA,0.3333,0.8,352.1,sim_test:acc-hinglish,n_bc=0; n_int=6; L=-24dB D=352; p95_ms=0.1; noise_fsr=0.0520
+main,energy,352,0.1279,0.5293,0.598,352.1,sim_test:indicvoices,n_bc=469; n_int=580; L=-24dB D=352; p95_ms=0.1; noise_fsr=0.0520
+main,energy,352,0.1279,0.4188,0.5551,352.1,sim_test:no_proxy,n_bc=469; n_int=117; L=-24dB D=352; p95_ms=0.1; noise_fsr=0.0520
+main,energy,352,0.052,NA,NA,352.1,noise_only,n=500; L=-24dB D=352

@@ -5,10 +5,13 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 *.egg-info/
-CLAUDE.md
-.claude/
 kaggle/**/output/
 artifacts/*
 !artifacts/.gitkeep
 !artifacts/bargesense.pt
 !artifacts/bargesense.onnx
+!artifacts/results/
+artifacts/results/*
+!artifacts/results/rows.csv
+!artifacts/results/summary.json
+!artifacts/results/threshold_curves.csv

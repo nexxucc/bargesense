@@ -1,0 +1,61 @@
+# Keyword lists and clip limits for data/label.py. Phrases are space separated tokens.
+backchannel: >-
+  हां हा हँ हम हम्म हम्म् हूं हुं हू उम्म ऊं आं अच्छा अछा जी हांजी ठीक है हे ओके ओक्के सही बिल्कुल ओहो
+  haan han haa ha hmm hm mm mhm hmmm uhhuh uh-huh accha acha achha ji jee haanji theek thik hai ok
+  okay okk yes yeah yep yup right sure
+# counted as backchannel only directly after one of `particle_after`
+particles: है hai हे
+particle_after: ठीक theek thik सही
+interrupt:
+  - नहीं
+  - नही
+  - नइ
+  - ना
+  - रुको
+  - रुकिए
+  - रुकिये
+  - रुकें
+  - रुक
+  - सुनो
+  - सुनिए
+  - सुनिये
+  - सुनें
+  - एक मिनट
+  - एक सेकंड
+  - दो मिनट
+  - लेकिन
+  - मगर
+  - पर
+  - अरे नहीं
+  - बस बस
+  - गलत
+  - मतलब नहीं
+  - मेरी बात
+  - nahi
+  - nahin
+  - nai
+  - "no"
+  - nope
+  - ruko
+  - rukiye
+  - ruk
+  - wait
+  - stop
+  - suno
+  - suniye
+  - suniye-ga
+  - ek minute
+  - one minute
+  - ek second
+  - hold on
+  - lekin
+  - magar
+  - but
+  - excuse me
+  - actually
+# greetings, invitations to speak and lone fillers
+excluded: >-
+  हलो हेलो हैलो नमस्ते नमस्कार hello hi namaste बोलिए बोलें बताइए बताओ boliye bataiye
+  तो और अ आ ऊ ओ to aur uh um
+# refusal words that, after a backchannel, are tag questions instead
+tag_particles: ना

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BargeSense: Hinglish barge-in detection</title>
+<meta name="description" content="Backchannel or interruption? A small audio model for Hindi and Hinglish phone calls.">
+<style>
+  :root { color-scheme: light dark; --muted: #5f6673; --line: #d7dae0; --accent: #3446b0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --muted: #a2a9b6; --line: #343944; --accent: #9dabff; }
+  }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--line); }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: .5rem 1rem; margin: .75rem 0; }
+  .card h3 { margin: .25rem 0; font-size: 1rem; }
+  .card .v { font-weight: 700; margin-right: .75rem; }
+  .v.stop { color: #b3261e; } .v.keep { color: #1b7a3a; }
+  @media (prefers-color-scheme: dark) { .v.stop { color: #ff8a80; } .v.keep { color: #7ddc9b; } }
+  .us td, .card.us { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .err { color: #b3261e; }
+  button { font: inherit; padding: .25rem .6rem; margin: .15rem; }
+  body { font: 16px/1.6 system-ui, sans-serif; max-width: 46rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
+  h1 { margin-bottom: .25rem; line-height: 1.2; }
+  h2 { margin-top: 2.5rem; }
+  a { color: var(--accent); }
+  .muted { color: var(--muted); }
+</style>
+</head>
+<body>
+<h1>BargeSense</h1>
+<p class="muted">Barge-in detection for Hindi and Hinglish phone calls</p>
+
+<h2>Problem</h2>
+<p>A voice agent that stops talking at any caller sound gets cut off by every "haan", "hmm" or
+"accha". Those are <em>backchannels</em>: the caller is following and the agent should keep going.
+"Nahi, ruko" or "ek minute" are <em>interruptions</em>: the agent should stop. A voice activity
+detector only knows that someone made a sound, not which of the two it was.</p>
+
+<h2>How it works</h2>
+<ol>
+  <li>Caller audio is converted to 8 kHz mono, the sample rate of telephone calls.</li>
+  <li>Silero VAD finds where speech starts. Without speech, nothing happens.</li>
+  <li>A small convolutional network reads log-mel features of the first part of that speech and
+      scores how likely it is to be an interruption.</li>
+  <li>Above a fixed threshold the agent stops; below it the agent keeps talking.</li>
+</ol>
+<p>The model is trained on short clips from open Hindi and Hinglish speech datasets, labelled with word
+timestamps from WhisperX, with telephone conditions simulated by 8 kHz resampling and added noise.</p>
+
+<h2>Try it</h2>
+<p><a href="RENDER_URL">Live Gradio demo</a> (hosted; the first request after idle can take about a minute).</p>
+<p>Runs entirely in your browser; no audio is uploaded. Pick a test-set sample, record from the
+microphone, or upload a file (up to 30 seconds).</p>
+<div id="controls">
+  <p>Samples:
+    <button data-sample="samples/backchannel_1.wav" disabled>Backchannel 1</button>
+    <button data-sample="samples/backchannel_2.wav" disabled>Backchannel 2</button>
+    <button data-sample="samples/backchannel_3.wav" disabled>Backchannel 3</button>
+    <button data-sample="samples/interruption_1.wav" disabled>Interruption 1</button>
+    <button data-sample="samples/interruption_2.wav" disabled>Interruption 2</button>
+    <button data-sample="samples/interruption_3.wav" disabled>Interruption 3</button></p>
+  <p><button id="mic" disabled>Record</button>
+     <label>or upload: <input id="file" type="file" accept="audio/*" disabled></label></p>
+</div>
+<p id="status" class="muted">Loading...</p>
+<div id="cards" hidden>
+  <div class="card"><h3>Silero VAD alone</h3><div id="c-silero"></div></div>
+  <div class="card"><h3>Silero + 250 ms minimum speech</h3><div id="c-silero250"></div></div>
+  <div class="card us"><h3>BargeSense</h3><div id="c-bs"></div></div>
+</div>
+<p class="muted">The agent is assumed to be talking; STOP means it would cut itself off. The three
+systems get the same audio. Silero's decision here uses no window; BargeSense reads the first part
+of the speech, so its answer arrives that much later (see the latency column below).</p>
+
+<h2>Results</h2>
+<p>Simulated 8 kHz calls, held-out speakers, noise files not seen in training (469 backchannel and
+586 interruption clips). The CNN rows are the mean of 3 seeds; the window and threshold were chosen on
+the validation split only. <em>False-stop rate</em> is the share of backchannels that would make the
+agent stop; <em>missed-interruption rate</em> is the share of interruptions it would talk over.</p>
+<div class="scroll">
+<table>
+  <thead>
+    <tr><th>System</th><th>Decision after (ms)</th><th>False-stop rate</th><th>Missed-interruption rate</th><th>F1</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Silero VAD (stop on any speech)</td><td>32</td><td>1.000</td><td>0.000</td><td>0.714</td></tr>
+    <tr><td>Silero VAD + min speech 250 ms (Silero default)</td><td>250</td><td>0.955</td><td>0.000</td><td>0.724</td></tr>
+    <tr><td>Silero VAD + min speech 500 ms</td><td>500</td><td>0.382</td><td>0.034</td><td>0.851</td></tr>
+    <tr><td>Silero VAD + min speech 700 ms (tuned on val)</td><td>700</td><td>0.162</td><td>0.101</td><td>0.887</td></tr>
+    <tr><td>Energy rule</td><td>352</td><td>0.128</td><td>0.527</td><td>0.600</td></tr>
+    <tr><td>Duration only (speech still going after N ms)</td><td>600</td><td>0.309</td><td>0.096</td><td>0.841</td></tr>
+    <tr class="us"><td>BargeSense CNN</td><td>400</td><td>0.151</td><td>0.087</td><td>0.898</td></tr>
+    <tr class="us"><td>BargeSense CNN</td><td>500</td><td>0.173</td><td>0.067</td><td>0.901</td></tr>
+    <tr class="us"><td>BargeSense CNN (shipped, 600 ms)</td><td>600</td><td>0.200</td><td>0.046</td><td>0.903</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="muted">At 500 ms the CNN stops on 17% of backchannels where the same-latency Silero rule stops
+on 38%, while missing a similar share of interruptions (6.7% vs 3.4%). Decision latency is the audio
+window plus compute, about 40 ms (p95) on one CPU thread; the VAD's own onset delay is the same for
+every system and is not included. These are simulated phone conditions, not real calls.</p>
+<p>Code, training and full results: <a href="https://github.com/nexxucc/bargesense">github.com/nexxucc/bargesense</a>.</p>
+
+<h2>Limitations</h2>
+<ul>
+  <li>The audio alone cannot tell a "haan" that answers a question from a "haan" that only
+      acknowledges; that needs the dialogue context.</li>
+  <li>Phone conditions are simulated, and labels come automatically from transcripts, so some are wrong.</li>
+</ul>
+
+<h2>Data credits</h2>
+<p>Training and test clips come from IndicVoices (AI4Bharat, CC BY 4.0) and a Hinglish speech
+corpus whose terms are listed in the project's dataset notes. Speech activity detection is Silero VAD.</p>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
