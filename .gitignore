@@ -1,0 +1,14 @@
+data/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+CLAUDE.md
+.claude/
+kaggle/**/output/
+artifacts/*
+!artifacts/.gitkeep
+!artifacts/bargesense.pt
+!artifacts/bargesense.onnx
