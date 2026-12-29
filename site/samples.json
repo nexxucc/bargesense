@@ -1,0 +1,50 @@
+{
+ "backchannel_1": {
+  "silero": true,
+  "silero250": true,
+  "longest": 288,
+  "p": 0.023914217948913574,
+  "onset": 0.002,
+  "speech": 0.032
+ },
+ "backchannel_2": {
+  "silero": true,
+  "silero250": true,
+  "longest": 480,
+  "p": 0.01638004183769226,
+  "onset": 0,
+  "speech": 0
+ },
+ "backchannel_3": {
+  "silero": true,
+  "silero250": true,
+  "longest": 606,
+  "p": 0.8481085300445557,
+  "onset": 0.034,
+  "speech": 0.064
+ },
+ "interruption_1": {
+  "silero": true,
+  "silero250": true,
+  "longest": 942.875,
+  "p": 0.875876247882843,
+  "onset": 0.034,
+  "speech": 0.064
+ },
+ "interruption_2": {
+  "silero": true,
+  "silero250": true,
+  "longest": 1276,
+  "p": 0.999895453453064,
+  "onset": 0.194,
+  "speech": 0.224
+ },
+ "interruption_3": {
+  "silero": true,
+  "silero250": true,
+  "longest": 1436,
+  "p": 0.5271013975143433,
+  "onset": 0.034,
+  "speech": 0.064
+ }
+}
